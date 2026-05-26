@@ -1,0 +1,75 @@
+---
+import Navigation from '../components/Navigation.astro'
+import Social from '../components/Social.astro'
+import Footer from '../components/Footer.astro'
+const pageTitle = "Sobre mi"
+import '../styles/global.css'
+
+const identify = {
+    firstName: "Nicole",
+    country: "Colombia",
+    occupation: "Estudiante",
+    hobbies: ["fotografia", "observacion de aves"],
+}
+const skills = ["HTML", "CSS", "JavaScript", "Astro", "React"]
+
+const happy = true;
+const finished = false;
+const goal = 3;
+
+const courses = ["Tecnoinnova", "Programadores del futuro"]
+const skillColor = "crimson";
+const fontWeight = "bold"
+const textCase = "uppercase"
+---
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+		<style define:vars={{skillColor, fontWeight, textCase}}>
+			h1{
+				color: purple;
+				font-size: 4rem
+				
+			}
+			.skill {
+				color: var(--skillColor);
+				font-weight: var(--fontWeight);
+				text-transform: var(--textCase);
+			}
+		</style>
+	</head>
+	<body>
+		<Navigation/> 
+		<h1>{pageTitle}</h1>
+        <h2>... ¡Y mi nuevo sitio Astro!</h2>
+
+        <p> Estamos aprendiendo  en el tutotial introductorio de Astro- Esta es la segunda pagina de mi sitio web, ¡y es la primera vez que lo hemos hecho!</p>
+        <p>Este sitio se ira actualizando a medida que vaya aprendiendo nuevas cosas   </p>
+		<h3>Algunos datos sobre mi:</h3>
+        <ul>
+            <li>Me llamo {identify.firstName}</li>
+            <li>Vivo en {identify.country} y soy {identify.occupation}</li>
+            <li>Mis aficiones son {identify.hobbies[0]} y {identify.hobbies[1]}</li>
+        </ul>
+		<p>Mis habilidades tecnicas son:</p>
+		<ul>
+			{skills.map((skill) => <li class="skill">{skill}</li>)}
+		</ul>
+		{happy && <p>¡Estoy feliz de aprender Astro!</p>}
+		{finished && <p>¡He terminado el curso de Astro!</p>}
+		{goal === 3 ? <p>Mi objetivo es terminar en 3 dias</p> : <p>MI objetivo no son 3 dias </p>}
+
+		<p>Mis curson son:
+			<ul>
+				{courses.map((courses) => <li>{courses}</li>)}
+			</ul>
+		</p>
+		<Footer/>
+		<Social/>
+	</body>
+</html>
